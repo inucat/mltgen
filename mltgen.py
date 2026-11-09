@@ -238,10 +238,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("lab")
     ap.add_argument("--fps", type=int, default=30)
-    ap.add_argument("--last", default="0")
+    ap.add_argument("-e", "--end", default="0")
     ap.add_argument("--seed", type=int)
-    ap.add_argument("--list-sounds", action="store_true")
-    ap.add_argument("--dir")
+    ap.add_argument("-l", "--list-sounds", action="store_true")
+    ap.add_argument("-d", "--dir")
     args = ap.parse_args()
 
     timings = parse_lab(args.lab)
@@ -260,7 +260,7 @@ if __name__ == "__main__":
     if args.seed is not None:
         random.seed(args.seed)
 
-    last_frame = int(max(parse_last(args.last), timings[-1].end / 1e7) * args.fps)
+    last_frame = int(max(parse_last(args.end), timings[-1].end / 1e7) * args.fps)
 
     # Load images from the specified directory
     images = load_images(args.dir)
